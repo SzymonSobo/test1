@@ -1,6 +1,6 @@
 # eDataTables
 
-Edytowalna tabela DataTables konfigurowana jednym obiektem. Edycja w komórkach (`inline`) albo w oknie popup z sekcji formularza (`popup`).
+Edytowalna tabela DataTables. Edycja w komórkach (`inline`) albo w oknie popup z sekcji formularza (`popup`).
 
 ## Uruchomienie
 
@@ -9,15 +9,15 @@ Edytowalna tabela DataTables konfigurowana jednym obiektem. Edycja w komórkach 
 2. **Formularz:**
    - element Description na tabelę, np. `ItemsTable`,
    - element Hidden podpięty pod pole z punktu 1,
-   - tylko tryb popup: sekcja z polami edycji, np. `sItemEdit` (ukrywana automatycznie).
+   - tylko tryb popup: sekcja z polami edycji, np. `sItemEdit`.
 
-3. **Skrypty dialogu** (globalne, nazwa = nazwa pliku bez rozszerzenia), w tej kolejności:
+3. **Skrypty dialogu**:
 
    | Skrypt | Typ | Uwagi |
    | --- | --- | --- |
    | `tools` | JavaScript | bez zmian |
    | `eDataTables` | JavaScript | bez zmian |
-   | `eDataTablesInline` i/lub `eDataTablesPopup` | JavaScript | bez zmian, tylko tryb, którego używasz |
+   | `eDataTablesInline` i / lub `eDataTablesPopup` | JavaScript | bez zmian, tylko tryb, którego używasz |
    | `itemsTable` lub `itemsPopupTable` | JavaScript | konfiguracja tabeli, punkt 4 |
    | `dialog`, `beforeSave`, `beforeSend` | JavaScript | bez zmian lub dopisz do istniejących |
    | `style` | Inny | bez zmian |
@@ -39,7 +39,7 @@ Edytowalna tabela DataTables konfigurowana jednym obiektem. Edycja w komórkach 
 
    W `dialog.afterPrepare()` zostaw `init()` tylko dla tabel, które są na formularzu.
 
-6. **Dane z bazy (opcjonalnie):** dodaj `PHP/GetPosition.php` jako funkcję dialogową, uzupełnij nazwę tabeli i kolumny w SQL, a wynik przekaż do tabeli:
+6. **Dane z bazy:** dodaj `PHP/GetPosition.php` jako funkcję dialogową, uzupełnij nazwę tabeli i kolumny w SQL, a wynik przekaż do tabeli:
 
    ```javascript
    jr_execute_dialog_function('GetPosition', { id: jr_get_value('DocumentId') },
